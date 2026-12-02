@@ -21,7 +21,7 @@ export default async function SharedReportPage({ params }: PageProps<"/[locale]/
       <div className="shell max-w-xl py-8 md:py-12">
         <section aria-labelledby="doctor-shared-title" className="grid gap-4 rounded-lg border border-border bg-card px-5 py-6">
           <FileTextIcon aria-hidden="true" className="size-6 text-muted-foreground" />
-          <h1 id="doctor-shared-title" className="text-xl font-semibold">{t("site.doctor.shared.title")}</h1>
+          <h1 id="doctor-shared-title" className="text-h1 font-semibold">{t("site.doctor.shared.title")}</h1>
           <p className="text-sm text-muted-foreground">{t("site.doctor.shared.intro")}</p>
           <SharedDownload />
         </section>

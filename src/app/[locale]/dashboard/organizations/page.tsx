@@ -39,7 +39,7 @@ export default async function OrganizationsPage({ params }: PageProps<"/[locale]
                   <li key={org.id}>
                     <Link href={`/${locale}/dashboard/organizations/${org.id}`}
                       className="grid h-full gap-1.5 rounded-lg border border-border bg-card px-5 py-4 transition-colors hover:border-muted-foreground/50 hover:bg-secondary/40">
-                      <span className="text-lg font-semibold break-words">{org.name}</span>
+                      <span className="text-h2 font-semibold break-words">{org.name}</span>
                       <span className="font-mono text-xs text-muted-foreground">@{org.slug}</span>
                       <span className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                         <Badge variant="outline">{t(`org.role.${org.role}` as Key)}</Badge>

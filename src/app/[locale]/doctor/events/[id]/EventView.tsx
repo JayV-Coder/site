@@ -45,7 +45,7 @@ export function EventView({ event, raw, sanitization }: { event: EventDetail; ra
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h1 className="min-w-0 truncate font-mono text-lg font-semibold">{event.operation}</h1>
+        <h1 className="min-w-0 truncate font-mono text-h1 font-semibold">{event.operation}</h1>
         <Button variant="outline" size="sm" onClick={copy}>
           <CopyIcon />
           <span aria-live="polite">{copied === "ok" ? t("site.doctor.event.copied") : copied === "failed" ? t("site.doctor.event.copyFailed") : t("site.doctor.event.copy")}</span>

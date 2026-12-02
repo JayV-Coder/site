@@ -20,7 +20,7 @@ export function WizardStep({ provider, step, titles, children }: { provider: str
         <div aria-hidden="true" className="grid grid-cols-4 gap-1">
           {titles.map((title, index) => <span key={title} className={cn("h-1 rounded-full", index < step ? "bg-foreground" : "bg-muted")} />)}
         </div>
-        <h2 id="doctor-wizard-step" className="text-lg font-semibold">{titles[step - 1]}</h2>
+        <h2 id="doctor-wizard-step" className="text-h2 font-semibold">{titles[step - 1]}</h2>
       </div>
       {children}
     </section>

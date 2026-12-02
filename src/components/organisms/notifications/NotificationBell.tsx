@@ -128,7 +128,7 @@ export function NotificationBell() {
                       type="button"
                       onClick={() => go(notification)}
                       disabled={!clickable}
-                      className="text-start text-[13px] leading-snug outline-none after:absolute after:inset-0 after:rounded-md focus-visible:after:ring-2 focus-visible:after:ring-ring disabled:cursor-default"
+                      className="text-start text-body leading-snug outline-none after:absolute after:inset-0 after:rounded-md focus-visible:after:ring-2 focus-visible:after:ring-ring disabled:cursor-default"
                     >
                       <span className={cn(notification.read ? "text-muted-foreground" : "font-medium text-foreground")}>{t(title, { ...params, role })}</span>
                     </button>
