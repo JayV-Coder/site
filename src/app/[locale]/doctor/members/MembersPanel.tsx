@@ -94,7 +94,7 @@ export function MembersPanel({ members, invitations, viewerRole }: { members: Me
   const visible = useMemo(() => members.filter((member) => matchesSearch(`${member.display_name ?? ""} ${member.email}`, query)), [members, query]);
 
   return (
-    <div className="grid gap-5">
+    <div className="grid gap-8">
       <FormField label={t("site.doctor.members.search")} htmlFor="doctor-member-search">
         <Input id="doctor-member-search" type="search" value={query} onChange={(event) => setQuery(event.currentTarget.value)} />
       </FormField>
@@ -105,7 +105,7 @@ export function MembersPanel({ members, invitations, viewerRole }: { members: Me
           <ul className="grid gap-3 @3xl:grid-cols-2">{invitations.map((invitation) => <InvitationRow key={invitation.id} invitation={invitation} />)}</ul>
         </section>
       )}
-      <form className="grid max-w-xl gap-3 rounded-lg border border-border bg-card px-4 py-4"
+      <form className="grid max-w-2xl gap-3 rounded-lg border border-border bg-card px-4 py-4"
         onSubmit={(event) => { event.preventDefault(); send.run((key) => invite(email, role, key), () => { setSent(email.trim()); setEmail(""); }); }}>
         <h2 className="font-medium">{t("site.doctor.members.newInvite")}</h2>
         <FormField label={t("site.doctor.members.email")} htmlFor="doctor-invite-email">

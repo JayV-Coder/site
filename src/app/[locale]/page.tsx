@@ -148,7 +148,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
       )}
 
       <section id="how" className="scroll-mt-16 border-b border-border py-16 md:py-20">
-        <div className="shell grid overflow-hidden rounded-lg border border-border bg-card lg:grid-cols-2">
+        <div className="shell grid overflow-hidden rounded-lg border border-border bg-card lg:grid-cols-[2fr_3fr]">
           <div className="p-6 sm:p-10">
             <Eyebrow>{t("site.how.kicker")}</Eyebrow>
             <h2 className="flex gap-[1ch] text-h1"><span aria-hidden="true" className="text-go">❯</span><span>{t("site.how.title")}</span></h2>

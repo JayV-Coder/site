@@ -29,20 +29,22 @@ export async function MyOverviewBoard({ locale, data }: { locale: string; data: 
 
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-5">
-      <div className="grid grid-cols-2 gap-3 @3xl:grid-cols-4">
-        <StatTile label={t("site.overview.requests")} value={f.number(data.requests.total)}
-          hint={t("site.overview.requests.hint", { answered: f.number(data.requests.answered), failed: f.number(data.requests.failed), blocked: f.number(data.requests.blocked) })} />
-        <StatTile label={t("site.overview.tokens")} value={f.compact(tokens)}
-          hint={t("site.overview.tokens.hint", { input: f.compact(data.usage.inputTokens), output: f.compact(data.usage.outputTokens), cache: f.compact(data.usage.cacheTokens) })} />
-        <StatTile label={t("site.overview.cost")} value={f.money(data.usage.costUsd)}
-          hint={t("site.overview.cost.hint", { calls: f.number(data.usage.calls), jev: f.number(data.usage.jevCalls) })} />
-        <StatTile label={t("site.overview.jev")} value={f.number(data.jev.today)}
-          hint={data.jev.limit === null ? t("site.overview.jev.unlimited") : t("site.overview.jev.limit", { limit: f.number(data.jev.limit) })} />
-      </div>
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-3 pb-3">
+        <div className="grid grid-cols-2 gap-3 @3xl:grid-cols-4">
+          <StatTile label={t("site.overview.requests")} value={f.number(data.requests.total)}
+            hint={t("site.overview.requests.hint", { answered: f.number(data.requests.answered), failed: f.number(data.requests.failed), blocked: f.number(data.requests.blocked) })} />
+          <StatTile label={t("site.overview.tokens")} value={f.compact(tokens)}
+            hint={t("site.overview.tokens.hint", { input: f.compact(data.usage.inputTokens), output: f.compact(data.usage.outputTokens), cache: f.compact(data.usage.cacheTokens) })} />
+          <StatTile label={t("site.overview.cost")} value={f.money(data.usage.costUsd)}
+            hint={t("site.overview.cost.hint", { calls: f.number(data.usage.calls), jev: f.number(data.usage.jevCalls) })} />
+          <StatTile label={t("site.overview.jev")} value={f.number(data.jev.today)}
+            hint={data.jev.limit === null ? t("site.overview.jev.unlimited") : t("site.overview.jev.limit", { limit: f.number(data.jev.limit) })} />
+        </div>
 
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-3 @3xl:grid-cols-2">
-        {chart(t("site.overview.chart.requests"), data.daily.map((day) => ({ day: day.day, value: day.requests })), f.number)}
-        {chart(t("site.overview.chart.tokens"), data.daily.map((day) => ({ day: day.day, value: day.tokens })), f.compact)}
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-3 @3xl:grid-cols-2">
+          {chart(t("site.overview.chart.requests"), data.daily.map((day) => ({ day: day.day, value: day.requests })), f.number)}
+          {chart(t("site.overview.chart.tokens"), data.daily.map((day) => ({ day: day.day, value: day.tokens })), f.compact)}
+        </div>
       </div>
 
       <SettingsSection title={t("site.overview.totals")}>

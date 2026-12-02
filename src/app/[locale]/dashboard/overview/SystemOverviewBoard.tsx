@@ -41,28 +41,30 @@ export async function SystemOverviewBoard({ locale, data }: { locale: string; da
 
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-5">
-      <div className="grid grid-cols-2 gap-3 @3xl:grid-cols-3">
-        <StatTile label={t("site.overview.system.accounts")} value={f.number(data.users.total)}
-          hint={t("site.overview.system.accounts.hint", { count: f.number(data.users.new) })} />
-        <StatTile label={t("site.overview.system.active")} value={f.number(data.access.activePeriod)}
-          hint={t("site.overview.system.active.hint", { day: f.number(data.access.activeDay), week: f.number(data.access.activeWeek) })} />
-        <StatTile label={t("site.overview.system.signIns")} value={f.number(data.access.sessions)}
-          hint={t("site.overview.system.signIns.hint", { users: f.number(data.users.signedInPeriod), open: f.number(data.access.openSessions) })} />
-        <StatTile label={t("site.overview.requests")} value={f.number(data.activity.requests)}
-          hint={t("site.overview.requests.hint", { answered: f.number(data.activity.answered), failed: f.number(data.activity.failed), blocked: f.number(data.activity.blocked) })} />
-        <StatTile label={t("site.overview.tokens")} value={f.compact(data.usage.tokens)}
-          hint={t("site.overview.tokens.cache", { cache: f.compact(data.usage.cacheTokens) })} />
-        <StatTile label={t("site.overview.cost")} value={f.money(data.usage.costUsd)}
-          hint={t("site.overview.cost.hint", { calls: f.number(data.usage.calls), jev: f.number(data.usage.jevCalls) })} />
-      </div>
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-3 pb-3">
+        <div className="grid grid-cols-2 gap-3 @3xl:grid-cols-3">
+          <StatTile label={t("site.overview.system.accounts")} value={f.number(data.users.total)}
+            hint={t("site.overview.system.accounts.hint", { count: f.number(data.users.new) })} />
+          <StatTile label={t("site.overview.system.active")} value={f.number(data.access.activePeriod)}
+            hint={t("site.overview.system.active.hint", { day: f.number(data.access.activeDay), week: f.number(data.access.activeWeek) })} />
+          <StatTile label={t("site.overview.system.signIns")} value={f.number(data.access.sessions)}
+            hint={t("site.overview.system.signIns.hint", { users: f.number(data.users.signedInPeriod), open: f.number(data.access.openSessions) })} />
+          <StatTile label={t("site.overview.requests")} value={f.number(data.activity.requests)}
+            hint={t("site.overview.requests.hint", { answered: f.number(data.activity.answered), failed: f.number(data.activity.failed), blocked: f.number(data.activity.blocked) })} />
+          <StatTile label={t("site.overview.tokens")} value={f.compact(data.usage.tokens)}
+            hint={t("site.overview.tokens.cache", { cache: f.compact(data.usage.cacheTokens) })} />
+          <StatTile label={t("site.overview.cost")} value={f.money(data.usage.costUsd)}
+            hint={t("site.overview.cost.hint", { calls: f.number(data.usage.calls), jev: f.number(data.usage.jevCalls) })} />
+        </div>
 
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-3 @3xl:grid-cols-2">
-        {chart(t("site.overview.chart.sessions"), (day) => day.sessions, f.number)}
-        {chart(t("site.overview.chart.active"), (day) => day.active, f.number, false)}
-        {chart(t("site.overview.chart.requests"), (day) => day.requests, f.number)}
-        {chart(t("site.overview.chart.signups"), (day) => day.signups, f.number)}
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-3 @3xl:grid-cols-2">
+          {chart(t("site.overview.chart.sessions"), (day) => day.sessions, f.number)}
+          {chart(t("site.overview.chart.active"), (day) => day.active, f.number, false)}
+          {chart(t("site.overview.chart.requests"), (day) => day.requests, f.number)}
+          {chart(t("site.overview.chart.signups"), (day) => day.signups, f.number)}
+        </div>
+        <p className="-mt-1 text-xs text-muted-foreground">{t("site.overview.system.sessionsNote")}</p>
       </div>
-      <p className="-mt-2 text-xs text-muted-foreground">{t("site.overview.system.sessionsNote")}</p>
 
       <div className="grid grid-cols-[minmax(0,1fr)] gap-5 @4xl:grid-cols-2">
         <SettingsSection title={t("site.overview.system.access")}>

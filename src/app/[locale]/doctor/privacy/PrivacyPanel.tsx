@@ -72,7 +72,7 @@ function AiProfile({ settings, owner, locale }: { settings: Settings; owner: boo
   const reindex = reindexProgress(settings.reindex);
   const chosenName = t(aiProfileKey(chosen));
   return (
-    <fieldset className="grid gap-3">
+    <fieldset className="mt-4 grid gap-3">
       <legend className="mb-1 text-sm font-medium text-muted-foreground">{t("site.doctor.privacy.profileLegend")}</legend>
       {profileOptions(current).map((profile) => (
         <label key={profile} className="flex items-start gap-3 rounded-lg border border-border bg-card px-4 py-3 has-[:checked]:border-foreground/40">
@@ -116,7 +116,7 @@ function Deletion({ scheduled, slug }: { scheduled: boolean; slug: string }) {
     );
   }
   return (
-    <div className="grid max-w-xl gap-3 rounded-lg border border-destructive/40 px-4 py-4">
+    <div className="grid max-w-2xl gap-3 rounded-lg border border-destructive/40 px-4 py-4">
       <h3 className="font-medium">{t("site.doctor.privacy.deletion.title")}</h3>
       <p className="text-sm text-muted-foreground">{t("site.doctor.privacy.deletion.body", { slug })}</p>
       <FormField label={t("site.doctor.privacy.deletion.field")} htmlFor="doctor-deletion-slug">
@@ -134,12 +134,12 @@ function Deletion({ scheduled, slug }: { scheduled: boolean; slug: string }) {
 export function PrivacyPanel({ locale, settings, manager, owner, slug }: { locale: string; settings: Settings; manager: boolean; owner: boolean; slug: string }) {
   const t = useT();
   return (
-    <div className="grid gap-6">
+    <div className="grid gap-10">
       <section aria-labelledby="doctor-retention" className="grid gap-3">
         <h2 id="doctor-retention" className="text-sm font-medium text-muted-foreground">{t("site.doctor.privacy.retention")}</h2>
         <ul className="grid gap-3 @3xl:grid-cols-2">{settings.retention.map((item) => <RetentionRow key={item.data_class} item={item} manager={manager} />)}</ul>
       </section>
-      <section aria-labelledby="doctor-lgpd" className="grid max-w-2xl gap-3">
+      <section aria-labelledby="doctor-lgpd" className="grid max-w-2xl gap-4">
         <h2 id="doctor-lgpd" className="text-sm font-medium text-muted-foreground">{t("site.doctor.privacy.lgpd")}</h2>
         <LlmToggle enabled={settings.llm_enabled} manager={manager} />
         <AiProfile settings={settings} owner={owner} locale={locale} />
