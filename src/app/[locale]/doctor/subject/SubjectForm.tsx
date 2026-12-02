@@ -27,7 +27,7 @@ export function SubjectForm() {
   });
 
   return (
-    <div className="grid max-w-xl gap-4">
+    <div className="grid max-w-2xl gap-4">
       <form className="grid gap-3" onSubmit={(event) => { event.preventDefault(); search(); }}>
         <FormField label={t("site.doctor.subject.reference")} htmlFor="doctor-subject-reference">
           <Input id="doctor-subject-reference" value={reference} autoComplete="off" spellCheck={false}

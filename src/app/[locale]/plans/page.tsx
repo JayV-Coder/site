@@ -53,7 +53,7 @@ export default async function PlansPage({ params, searchParams }: PageProps<"/[l
         {!plans || plans.length === 0 ? (
           <p className="text-sm text-muted-foreground">{t("site.plans.empty")}</p>
         ) : (
-          <ul className="grid gap-4 md:grid-cols-[repeat(auto-fit,minmax(260px,1fr))]">
+          <ul className="grid gap-4 md:grid-cols-[repeat(auto-fit,minmax(260px,22rem))]">
             {plans.map((plan) => {
               const amount = formatPlanPrice(plan, locale);
               return (

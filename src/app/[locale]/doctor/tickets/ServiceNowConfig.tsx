@@ -61,8 +61,8 @@ export function ServiceNowConfig({ connection }: { connection: Schemas["ServiceN
           <Input id="doctor-sn-secret" type="password" autoComplete="off" required={!connection} value={draft.secret} onChange={(event) => change({ secret: event.currentTarget.value })} />
         </FormField>
       </div>
-      <fieldset className="grid gap-2">
-        <legend className="mb-1 text-xs text-muted-foreground">{t("site.doctor.itsm.groups")}</legend>
+      <fieldset className="mt-2 grid gap-2">
+        <legend className="mb-1 text-sm font-medium">{t("site.doctor.itsm.groups")}</legend>
         <div className="grid gap-3 sm:grid-cols-2">
           {SYSTEMS.map((system) => (
             <FormField key={system} label={nameOf(t, systemName(system))} htmlFor={`doctor-sn-group-${system}`}>

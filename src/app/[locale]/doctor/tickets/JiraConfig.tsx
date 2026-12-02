@@ -90,8 +90,8 @@ export function JiraConfig({ connection }: { connection: Schemas["JiraConnection
           <Input id="doctor-jira-type" required placeholder="Incident" value={draft.issueType} onChange={(event) => change({ issueType: event.currentTarget.value })} />
         </FormField>
       </div>
-      <fieldset className="grid gap-2">
-        <legend className="mb-1 text-xs text-muted-foreground">{t("site.doctor.itsm.priorities")}</legend>
+      <fieldset className="mt-2 grid gap-2">
+        <legend className="mb-1 text-sm font-medium">{t("site.doctor.itsm.priorities")}</legend>
         <div className="grid gap-3 sm:grid-cols-2">
           {SEVERITIES.map((severity) => (
             <FormField key={severity} label={t(severityKey(severity) as Key)} htmlFor={`doctor-jira-priority-${severity}`}>

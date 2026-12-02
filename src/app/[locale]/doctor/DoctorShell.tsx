@@ -40,7 +40,7 @@ export async function DoctorShell({ locale, active, current, children }: {
 
   return (
     <SitePage locale={locale}>
-      <div className="shell grid gap-5 py-6 md:py-10 lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-x-8">
+      <div className="shell grid gap-5 py-6 md:py-10 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-x-8">
         <div className="flex flex-wrap items-center justify-between gap-3 lg:col-span-2">
           <span className="text-xs tracking-wider text-muted-foreground uppercase">{t("site.doctor.name")}</span>
           <Link href={`${base}/organizations`} aria-label={t("site.doctor.org.switchLabel", { name: active.name })}
