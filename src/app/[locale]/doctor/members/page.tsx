@@ -4,7 +4,8 @@ import { KeyRoundIcon, ShieldCheckIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PageHeading } from "@/components/molecules";
 import { EmptyText } from "@/components/atoms";
-import { doctorList, type Schemas } from "@/modules/doctor/api";
+import { readMembers } from "@/modules/doctor/management";
+import { canManage } from "@/modules/doctor/labels";
 import { getT } from "@/modules/i18n/server";
 import { requireDoctor } from "../access";
 import { DoctorShell } from "../DoctorShell";
@@ -24,10 +25,10 @@ export default async function MembersPage({ params }: PageProps<"/[locale]/docto
   const access = await requireDoctor(locale, "/doctor/members");
   const t = await getT(locale);
   if (!access) return <UnavailablePage locale={locale} />;
-  const [members, invitations] = await Promise.all([
-    doctorList<Schemas["Member"][]>("/memberships"),
-    doctorList<Schemas["Invitation"][]>("/invitations"),
-  ]);
+  // Owner ou Admin com MFA; para os outros, nem pergunta (o banco e a API recusariam).
+  const found = await readMembers(canManage(access.me));
+  const members = found?.members ?? null;
+  const invitations = found?.invitations ?? null;
   const role = access.active.role;
 
   return (

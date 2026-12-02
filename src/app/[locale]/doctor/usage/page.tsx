@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { PageHeading } from "@/components/molecules";
 import { Badge } from "@/components/ui/badge";
-import { doctorList, type Schemas } from "@/modules/doctor/api";
+import type { Schemas } from "@/modules/doctor/api";
+import { readUsage } from "@/modules/doctor/management";
 import { amountText, meterTone, percentOf, planKey, quotaWarning, resourceKey } from "@/modules/doctor/usage";
 import { getT } from "@/modules/i18n/server";
 import { cn } from "@/lib/utils";
@@ -25,7 +26,7 @@ export default async function UsagePage({ params }: PageProps<"/[locale]/doctor/
   const access = await requireDoctor(locale, "/doctor/usage");
   const t = await getT(locale);
   if (!access) return <UnavailablePage locale={locale} />;
-  const usage = await doctorList<Usage>("/usage");
+  const usage = await readUsage();
   const number = new Intl.NumberFormat(locale);
   const plan = usage ? planKey(usage.plan) : null;
 

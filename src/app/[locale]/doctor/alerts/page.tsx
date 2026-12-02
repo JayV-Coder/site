@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { PageHeading } from "@/components/molecules";
 import { EmptyText } from "@/components/atoms";
-import { doctorList, type Schemas } from "@/modules/doctor/api";
+import { readAlerts } from "@/modules/doctor/management";
 import { ruleChannelKinds, ruleWhen, toQuiet } from "@/modules/doctor/alerts";
 import { canManage, environmentKey } from "@/modules/doctor/labels";
 import { getT } from "@/modules/i18n/server";
@@ -28,14 +28,8 @@ export default async function AlertsPage({ params }: PageProps<"/[locale]/doctor
   const access = await requireDoctor(locale, "/doctor/alerts");
   const t = await getT(locale);
   if (!access) return <UnavailablePage locale={locale} />;
-  const [rules, channels, subscriptions, preferences, key, integrations] = await Promise.all([
-    doctorList<Schemas["AlertRule"][]>("/alert-rules"),
-    doctorList<Schemas["Channel"][]>("/notification-channels"),
-    doctorList<Schemas["PushSubscription"][]>("/push-subscriptions"),
-    doctorList<Schemas["Preferences"]>("/alert-preferences"),
-    doctorList<Schemas["PushKey"]>("/push/key"),
-    listIntegrations(),
-  ]);
+  const [alerts, integrations] = await Promise.all([readAlerts(), listIntegrations()]);
+  const { rules = null, channels = null, subscriptions = null, preferences = null, key = null } = alerts ?? {};
   const manager = canManage(access.me);
   const loaded = rules && channels && subscriptions && preferences;
   const words = {

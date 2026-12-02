@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PageHeading } from "@/components/molecules";
-import { doctorList, type Schemas } from "@/modules/doctor/api";
+import { readSanitization } from "@/modules/doctor/management";
 import { canManage } from "@/modules/doctor/labels";
 import { getT } from "@/modules/i18n/server";
 import { requireDoctor } from "../../access";
@@ -21,7 +21,7 @@ export default async function SanitizationPage({ params }: PageProps<"/[locale]/
   const { locale } = await params;
   const [access, t] = await Promise.all([requireDoctor(locale, "/doctor/privacy/sanitization"), getT(locale)]);
   if (!access) return <UnavailablePage locale={locale} />;
-  const rules = await doctorList<Schemas["SanitizationRules"]>("/privacy/sanitization");
+  const rules = await readSanitization();
   const editable = canManage(access.me);
 
   return (

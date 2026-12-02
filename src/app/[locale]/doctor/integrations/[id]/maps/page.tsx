@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import { BackLink, PageHeading } from "@/components/molecules";
 import { EmptyText } from "@/components/atoms";
 import { Badge } from "@/components/ui/badge";
-import { doctorGet, doctorList, type Schemas } from "@/modules/doctor/api";
+import type { Schemas } from "@/modules/doctor/api";
+import { readMappings } from "@/modules/doctor/management";
 import { systemName } from "@/modules/doctor/diagnosis";
 import { keyParts, type MappingKey } from "@/modules/doctor/integrations";
 import { canManage, nameOf } from "@/modules/doctor/labels";
@@ -34,7 +35,7 @@ export default async function MapsPage({ params }: PageProps<"/[locale]/doctor/i
   const [integrations, mappings, connectors] = await Promise.all([
     // Com as arquivadas: o link antigo de um Mapa continua abrindo (só para leitura).
     listIntegrations({ includeArchived: true }),
-    doctorGet<CorrelationMapping[]>(`/integrations/${encodeURIComponent(id)}/correlation-mappings`),
+    readMappings(id),
     canChange ? listConnectors() : null,
   ]);
   if (mappings === "not_found") notFound();

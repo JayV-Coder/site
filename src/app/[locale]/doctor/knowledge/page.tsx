@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { LinkSegments, PageHeading } from "@/components/molecules";
 import { AutoRefresh } from "@/components/organisms/doctor/AutoRefresh";
 import { Badge } from "@/components/ui/badge";
-import { doctorList, type Schemas } from "@/modules/doctor/api";
+import type { Schemas } from "@/modules/doctor/api";
+import { readKnowledge } from "@/modules/doctor/management";
 import { documentKind, documentState, needsRefresh } from "@/modules/doctor/knowledge";
 import { isOperator } from "@/modules/doctor/labels";
 import { getT } from "@/modules/i18n/server";
@@ -29,10 +30,7 @@ export default async function KnowledgePage({ params, searchParams }: PageProps<
   const global = query.tab === "global";
   const [access, t] = await Promise.all([requireDoctor(locale, `/doctor/knowledge${global ? "?tab=global" : ""}`), getT(locale)]);
   if (!access) return <UnavailablePage locale={locale} />;
-  const [documents, globals] = await Promise.all([
-    doctorList<KnowledgeDocument[]>("/knowledge/documents"),
-    doctorList<GlobalDocument[]>("/knowledge/global"),
-  ]);
+  const { documents, global: globals } = await readKnowledge();
   const operator = isOperator(access.me.active_role);
   const number = new Intl.NumberFormat(locale);
   const base = `/${locale}/doctor/knowledge`;
