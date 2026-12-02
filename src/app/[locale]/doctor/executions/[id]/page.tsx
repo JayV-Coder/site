@@ -3,7 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BackLink, PageHeading } from "@/components/molecules";
 import { Badge } from "@/components/ui/badge";
-import { doctorGet, type Schemas } from "@/modules/doctor/api";
+import type { Schemas } from "@/modules/doctor/api";
+import { readExecution } from "@/modules/doctor/details";
 import {
   correlationKey, crossKeysText, errorSummary, eventSeverityVariant, eventSource, laneOf, lanes, type Lane,
 } from "@/modules/doctor/executions";
@@ -29,7 +30,7 @@ export default async function ExecutionPage({ params }: PageProps<"/[locale]/doc
   const access = await requireDoctor(locale, `/doctor/executions/${id}`);
   const t = await getT(locale);
   if (!access) return <UnavailablePage locale={locale} />;
-  const execution = await doctorGet<ExecutionDetail>(`/executions/${encodeURIComponent(id)}`);
+  const execution = await readExecution(id);
   if (execution === "not_found") notFound();
 
   const back = <BackLink href={`/${locale}/doctor/executions`}>{t("site.doctor.nav.executions")}</BackLink>;

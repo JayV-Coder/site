@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BackLink } from "@/components/molecules";
-import { doctorGet, type Schemas } from "@/modules/doctor/api";
+import type { Schemas } from "@/modules/doctor/api";
+import { readEvent } from "@/modules/doctor/details";
 import { sanitizationItems } from "@/modules/doctor/executions";
 import { isOperator } from "@/modules/doctor/labels";
 import type { Key } from "@/modules/i18n";
@@ -30,7 +31,7 @@ export default async function EventPage({ params, searchParams }: PageProps<"/[l
   const access = await requireDoctor(locale, `/doctor/events/${id}${at ? `?at=${encodeURIComponent(at)}` : ""}`);
   const t = await getT(locale);
   if (!access) return <UnavailablePage locale={locale} />;
-  const event = await doctorGet<EventDetail>(`/events/${encodeURIComponent(id)}${at ? `?at=${encodeURIComponent(at)}` : ""}`);
+  const event = await readEvent(id, at);
   if (event === "not_found") notFound();
   if (event === null) {
     return (

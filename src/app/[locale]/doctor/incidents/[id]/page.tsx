@@ -5,7 +5,7 @@ import { BackLink, LinkSegments, PageHeading } from "@/components/molecules";
 import { AutoRefresh } from "@/components/organisms/doctor/AutoRefresh";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { doctorGet, doctorList, type Schemas } from "@/modules/doctor/api";
+import { readIncident } from "@/modules/doctor/details";
 import { ticketProviders } from "@/modules/doctor/reports";
 import { comparedWith, isActive, reviewable, shownVersion } from "@/modules/doctor/diagnosis";
 import {
@@ -25,13 +25,6 @@ import { NewDiagnosis } from "./NewDiagnosis";
 import { TicketCard } from "./TicketCard";
 import { PromoteButton, ReviewControls } from "./ReviewControls";
 
-type IncidentDetail = Schemas["IncidentDetail"];
-type Comment = Schemas["Comment"];
-type DiagnosisSummary = Schemas["DiagnosisSummary"];
-type DiagnosisDetail = Schemas["DiagnosisDetail"];
-type Ticket = Schemas["Ticket"];
-type JiraConnection = Schemas["JiraConnection"];
-type ServiceNowConnection = Schemas["ServiceNowConnection"];
 
 const FAST_WINDOW_MS = 10 * 60_000;
 
@@ -51,26 +44,20 @@ export default async function IncidentPage({ params, searchParams }: PageProps<"
   if (!access) return <UnavailablePage locale={locale} />;
   // A conexão com o ITSM só importa para quem abre chamado.
   const operator = isOperator(access.me.active_role);
-  const [incident, comments, versions, tickets, jira, servicenow] = await Promise.all([
-    doctorGet<IncidentDetail>(`/incidents/${encodeURIComponent(id)}`),
-    doctorList<Comment[]>(`/incidents/${encodeURIComponent(id)}/comments`),
-    doctorList<DiagnosisSummary[]>(`/incidents/${encodeURIComponent(id)}/diagnoses`),
-    doctorList<Ticket[]>(`/incidents/${encodeURIComponent(id)}/tickets`),
-    operator ? doctorList<JiraConnection | null>("/itsm/jira") : null,
-    operator ? doctorList<ServiceNowConnection | null>("/itsm/servicenow") : null,
-  ]);
+  const wanted = typeof query.version === "string" ? query.version : undefined;
+  // Numa chamada ao Supabase (`doctor_read.incident`); sem ela, pelas rotas da API.
+  const { incident, comments, versions, tickets, jira, servicenow, diagnosis: read } = await readIncident(id, wanted, operator);
   if (incident === "not_found") notFound();
 
   const { me } = access;
-  const wanted = typeof query.version === "string" ? query.version : undefined;
   const chosen = versions ? shownVersion(versions, wanted) : null;
   const previous = versions && chosen ? comparedWith(versions, chosen) : undefined;
   // Um Diagnóstico novo rodando aparece em cima do resultado escolhido, com as etapas.
   const active = versions?.find((item) => isActive(item.status) && item.id !== chosen?.id);
   const [found, before, progress] = await Promise.all([
-    chosen ? doctorGet<DiagnosisDetail>(`/diagnoses/${encodeURIComponent(chosen.id)}`) : null,
-    previous ? doctorGet<DiagnosisDetail>(`/diagnoses/${encodeURIComponent(previous.id)}`) : null,
-    active ? doctorGet<DiagnosisDetail>(`/diagnoses/${encodeURIComponent(active.id)}`) : null,
+    chosen ? read(chosen.id) : null,
+    previous ? read(previous.id) : null,
+    active ? read(active.id) : null,
   ]);
   const diagnosis = found === "not_found" ? null : found;
   const earlier = before === "not_found" ? null : before;
