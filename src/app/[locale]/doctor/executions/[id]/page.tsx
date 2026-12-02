@@ -87,7 +87,7 @@ export default async function ExecutionPage({ params }: PageProps<"/[locale]/doc
         <section aria-labelledby="doctor-timeline" className="grid gap-2">
           <h2 id="doctor-timeline" className="text-sm font-medium">{t("site.doctor.execution.correlated", { count: execution.events.length })}</h2>
           {laned && (
-            <div aria-hidden="true" className="flex gap-1 ps-1 font-mono text-[0.65rem] text-muted-foreground">
+            <div aria-hidden="true" className="flex gap-1 ps-1 font-mono text-caption text-muted-foreground">
               {systems.map((lane) => <span key={lane.system} title={laneName(lane)} className="w-6 truncate text-center">{lane.short}</span>)}
             </div>
           )}

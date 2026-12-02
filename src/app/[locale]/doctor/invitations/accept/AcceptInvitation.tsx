@@ -28,7 +28,7 @@ export function AcceptInvitation({ locale, signedIn }: { locale: string; signedI
 
   return (
     <section aria-labelledby="doctor-invite-title" className="grid gap-4">
-      <h1 id="doctor-invite-title" className="text-xl font-semibold">{t("site.doctor.invite.title")}</h1>
+      <h1 id="doctor-invite-title" className="text-h1 font-semibold">{t("site.doctor.invite.title")}</h1>
       {accept.error && <p role="alert" className="text-sm text-destructive">{say(accept.error)}</p>}
       {token === null && !accept.error && <p role="alert" className="text-sm text-destructive">{t("site.doctor.invite.incomplete")}</p>}
       {token && !signedIn && (

@@ -24,7 +24,7 @@ export default async function ProvisionPage({ params, searchParams }: PageProps<
     <SitePage locale={locale}>
       <div className="shell max-w-xl py-8 md:py-12">
         <section aria-labelledby="doctor-sso-provision" className="grid gap-4 rounded-lg border border-border bg-card px-5 py-6">
-          <h1 id="doctor-sso-provision" className="text-xl font-semibold">{t("site.doctor.ssoLogin.title")}</h1>
+          <h1 id="doctor-sso-provision" className="text-h1 font-semibold">{t("site.doctor.ssoLogin.title")}</h1>
           <Provision locale={locale} next={next} />
         </section>
       </div>
