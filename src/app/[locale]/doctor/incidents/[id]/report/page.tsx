@@ -4,8 +4,8 @@ import { BackLink, PageHeading } from "@/components/molecules";
 import { AutoRefresh } from "@/components/organisms/doctor/AutoRefresh";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { doctorGet, doctorList, type Schemas } from "@/modules/doctor/api";
-import { clampConfidence, reviewable, verdictOf } from "@/modules/doctor/diagnosis";
+import { readIncidentReport } from "@/modules/doctor/details";
+import { clampConfidence, verdictOf } from "@/modules/doctor/diagnosis";
 import { environmentKey, incidentCode, isOperator, utcDateTime } from "@/modules/doctor/labels";
 import { formatName, reportState } from "@/modules/doctor/reports";
 import type { Key } from "@/modules/i18n";
@@ -15,11 +15,6 @@ import { DoctorShell } from "../../../DoctorShell";
 import { Unavailable, UnavailablePage } from "../../../Unavailable";
 import { ReportForm } from "./ReportForm";
 import { ShareList } from "./ShareList";
-
-type IncidentDetail = Schemas["IncidentDetail"];
-type DiagnosisSummary = Schemas["DiagnosisSummary"];
-type DiagnosisDetail = Schemas["DiagnosisDetail"];
-type ReportSummary = Schemas["ReportSummary"];
 
 const HISTORY = 10;
 /** A rota de download volta para cá com `?download=` quando não consegue entregar o arquivo. */
@@ -43,11 +38,8 @@ export default async function ReportPage({ params, searchParams }: PageProps<"/[
   const access = await requireDoctor(locale, `/doctor/incidents/${id}/report`);
   const t = await getT(locale);
   if (!access) return <UnavailablePage locale={locale} />;
-  const [incident, versions, reports] = await Promise.all([
-    doctorGet<IncidentDetail>(`/incidents/${encodeURIComponent(id)}`),
-    doctorList<DiagnosisSummary[]>(`/incidents/${encodeURIComponent(id)}/diagnoses`),
-    doctorList<ReportSummary[]>(`/incidents/${encodeURIComponent(id)}/reports`),
-  ]);
+  // Numa chamada ao Supabase (`doctor_read.incident_report`); sem ela, pela API.
+  const { incident, reports, diagnosis: found } = await readIncidentReport(id);
   if (incident === "not_found") notFound();
   const back = <BackLink href={`/${locale}/doctor/incidents/${id}`}>{incident ? incidentCode(incident.number) : t("site.doctor.incident.title")}</BackLink>;
   if (incident === null || reports === null) {
@@ -60,8 +52,6 @@ export default async function ReportPage({ params, searchParams }: PageProps<"/[
   }
 
   const operator = isOperator(access.me.active_role);
-  const current = versions?.find((item) => reviewable(item.status));
-  const found = current ? await doctorGet<DiagnosisDetail>(`/diagnoses/${encodeURIComponent(current.id)}`) : null;
   const diagnosis = found === "not_found" ? null : found;
   const verdict = diagnosis ? verdictOf(diagnosis.feedback) : null;
   const when = (iso: string) => utcDateTime(locale, iso);
