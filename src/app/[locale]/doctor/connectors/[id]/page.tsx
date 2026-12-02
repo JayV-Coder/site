@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import { BackLink } from "@/components/molecules";
 import { AutoRefresh } from "@/components/organisms/doctor/AutoRefresh";
 import { Badge } from "@/components/ui/badge";
-import { doctorGet, doctorList, type Schemas } from "@/modules/doctor/api";
+import type { Schemas } from "@/modules/doctor/api";
+import { readConnector } from "@/modules/doctor/management";
 import { syncSeconds, syncStatus } from "@/modules/doctor/connectors";
 import { canManage, durationText, utcDateTime } from "@/modules/doctor/labels";
 import { getT } from "@/modules/i18n/server";
@@ -29,11 +30,7 @@ export default async function ConnectorPage({ params }: PageProps<"/[locale]/doc
   const access = await requireDoctor(locale, `/doctor/connectors/${id}`);
   const t = await getT(locale);
   if (!access) return <UnavailablePage locale={locale} />;
-  const [connector, syncs, integrations] = await Promise.all([
-    doctorGet<Connector>(`/connectors/${encodeURIComponent(id)}`),
-    doctorList<ConnectorSync[]>(`/connectors/${encodeURIComponent(id)}/syncs`),
-    listIntegrations(),
-  ]);
+  const [{ connector, syncs }, integrations] = await Promise.all([readConnector(id), listIntegrations()]);
   if (connector === "not_found") notFound();
   const back = <BackLink href={`/${locale}/doctor/connectors`}>{t("site.doctor.nav.connectors")}</BackLink>;
   if (connector === null) {

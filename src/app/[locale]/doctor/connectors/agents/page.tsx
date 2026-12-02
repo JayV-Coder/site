@@ -6,7 +6,8 @@ import { EmptyText } from "@/components/atoms";
 import { AutoRefresh } from "@/components/organisms/doctor/AutoRefresh";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { doctorList, type Schemas } from "@/modules/doctor/api";
+import type { Schemas } from "@/modules/doctor/api";
+import { readAgents } from "@/modules/doctor/management";
 import { agentCollections, agentState } from "@/modules/doctor/agents";
 import { canManage } from "@/modules/doctor/labels";
 import { getT } from "@/modules/i18n/server";
@@ -32,7 +33,7 @@ export default async function AgentsPage({ params }: PageProps<"/[locale]/doctor
   const [access, t] = await Promise.all([requireDoctor(locale, "/doctor/connectors/agents"), getT(locale)]);
   if (!access) return <UnavailablePage locale={locale} />;
   const [agents, integrations] = await Promise.all([
-    doctorList<Agent[]>("/agents"),
+    readAgents(),
     // Com as arquivadas: o card diz de qual Integração o agente é, para não confundir dois iguais.
     listIntegrations({ includeArchived: true }),
   ]);

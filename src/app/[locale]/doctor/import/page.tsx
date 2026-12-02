@@ -5,7 +5,8 @@ import { EmptyText } from "@/components/atoms";
 import { AutoRefresh } from "@/components/organisms/doctor/AutoRefresh";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { doctorList, type Schemas } from "@/modules/doctor/api";
+import type { Schemas } from "@/modules/doctor/api";
+import { readImports } from "@/modules/doctor/management";
 import { importBadge, needsRefresh } from "@/modules/doctor/imports";
 import { integrationOptions, isOperator, utcDateTime } from "@/modules/doctor/labels";
 import type { Key } from "@/modules/i18n";
@@ -40,7 +41,7 @@ export default async function ImportPage({ params, searchParams }: PageProps<"/[
   const [integrations, imports] = await Promise.all([
     // Com as arquivadas: a lista de Importações mostra de qual Integração veio cada uma.
     listIntegrations({ includeArchived: true }),
-    doctorList<Import[]>("/imports"),
+    readImports(),
   ]);
   const failure = DOWNLOAD_FAILURES[typeof query.download === "string" ? query.download : ""];
   const active = integrations?.filter((item) => !item.archived_at) ?? null;

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { PageHeading } from "@/components/molecules";
 import { EmptyText } from "@/components/atoms";
-import { doctorList, type Schemas } from "@/modules/doctor/api";
+import { readWebhooks } from "@/modules/doctor/management";
 import { canManage, utcDateTime } from "@/modules/doctor/labels";
 import { getT } from "@/modules/i18n/server";
 import { requireDoctor } from "../access";
@@ -24,8 +24,8 @@ export default async function WebhooksPage({ params }: PageProps<"/[locale]/doct
   const t = await getT(locale);
   if (!access) return <UnavailablePage locale={locale} />;
   const manager = canManage(access.me);
-  const hooks = manager ? await doctorList<Schemas["Webhook"][]>("/webhooks") : null;
-  const deliveries = hooks ? await Promise.all(hooks.map((hook) => doctorList<Schemas["Delivery"][]>(`/webhooks/${encodeURIComponent(hook.id)}/deliveries`))) : [];
+  // Os webhooks com as entregas de cada um, numa chamada.
+  const hooks = await readWebhooks(manager);
 
   return (
     <DoctorShell locale={locale} active={access.active} current="webhooks">
@@ -35,8 +35,7 @@ export default async function WebhooksPage({ params }: PageProps<"/[locale]/doct
       {hooks?.length === 0 && <EmptyText>{t("site.doctor.webhooks.empty")}</EmptyText>}
       {hooks && hooks.length > 0 && (
         <div className="grid gap-3 @3xl:grid-cols-2">
-          {hooks.map((hook, index) => {
-            const list = deliveries[index] ?? null;
+          {hooks.map(({ deliveries: list, ...hook }) => {
             const times = Object.fromEntries((list ?? []).map((delivery) => [delivery.id, utcDateTime(locale, delivery.created_at)]));
             return <WebhookCard key={hook.id} hook={hook} deliveries={list ?? []} deliveriesFailed={list === null} times={times} />;
           })}
